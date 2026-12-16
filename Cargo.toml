@@ -1,0 +1,28 @@
+[package]
+name = "gpd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Git Picture Difference (GPD) - Lossless, git-diff-friendly RGBA8 image codec, visual diff engine, and Git filter"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/lipinle/gpd"
+keywords = ["git", "image", "diff", "png", "lossless"]
+categories = ["command-line-utilities", "multimedia::images", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+itoa = "1.0"
+png = "0.17"
+rayon = "1.10"
+thiserror = "2.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+
+[[bench]]
+name = "bench_gpd"
+harness = false
